@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works | AutoChain Studio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;700&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#131313",
+                        "on-surface": "#e2e2e2",
+                        "on-background": "#e2e2e2",
+                        "primary": "#CC5500",
+                        "background": "#000000",
+                        "surface": "#131313",
+                        "on-surface-variant": "#a3a3a3"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "section-gap": "120px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "body-lg": ["Source Serif 4"],
+                        "body-md": ["Source Serif 4"],
+                        "label-bold": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <script src="animations.js" defer></script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #e2e2e2;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero-text-gradient {
+            background: linear-gradient(to bottom, #FFFFFF 20%, #888888 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-orange {
+            box-shadow: 0 0 15px rgba(204, 85, 0, 0.4);
+        }
+
+        .pulse-line::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, #CC5500, transparent);
+            animation: pulse-move 3s infinite linear;
+        }
+
+        @keyframes pulse-move {
+            0% {
+                top: -100px;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        @keyframes pulse-slide {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+        }
+
+        .animate-pulse-slide {
+            animation: pulse-slide 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        #scroll-arrow {
+            filter: drop-shadow(0 0 8px rgba(204, 85, 0, 0.8));
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+
+        .step-glow-active {
+            border-color: #FF5F1F !important;
+            box-shadow: 0 0 50px rgba(255, 95, 31, 0.4), inset 0 0 20px rgba(255, 95, 31, 0.1) !important;
+            transform: translateY(-5px);
+            z-index: 20;
+            background: rgba(13, 13, 13, 0.9) !important;
+        }
+
+        .step-glow-active h3 {
+            text-shadow: 0 0 20px rgba(255, 95, 31, 0.7);
+            -webkit-text-stroke: 1px rgba(255, 95, 31, 0.5);
+            color: #FFFFFF !important;
+        }
+
+        .step-glow-active p {
+            opacity: 1 !important;
+            color: #FFFFFF !important;
+        }
+
+        .step-icon-active {
+            border-color: #FF5F1F !important;
+            box-shadow: 0 0 30px rgba(255, 95, 31, 0.6) !important;
+            transform: scale(1.2) !important;
+            background: #000000 !important;
+        }
+
+        .step-icon-active span {
+            color: #FF5F1F !important;
+            font-variation-settings: "FILL" 1 !important;
+        }
+    </style>
+</head>
+
+<body class="how-it-works-page">
+    <header class="navbar">
+        <div class="container nav-container" style="max-width: 1280px !important;">
+            <!-- Explicitly forcing style.css container width -->
+            <a href="index.html" class="logo">AutoChain<span class="logo-dot"></span></a>
+            <div class="nav-menu" id="navMenu">
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="product.html">Products</a>
+                    <a href="how-it-works.html" class="active">How It Works</a>
+                    <a href="#">My Portfolio</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact Us</a>
+                </nav>
+                <div class="nav-actions">
+                    <a href="#" class="login-btn">LOG IN</a>
+                    <a href="#" class="btn btn-primary sign-in-btn">SIGN IN</a>
+                </div>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-32 pb-20 relative">
+            <div class="relative z-10 max-w-4xl reveal-on-scroll" data-delay="0.2">
+                <h1 class="font-display-lg text-4xl md:text-7xl mb-6 hero-text-gradient uppercase tracking-tight font-extrabold"
+                    style="line-height:1.1;">
+                    The Delivery <span class="text-[#CC5500] italic font-normal ml-2"
+                        style="-webkit-text-fill-color: #CC5500;">Engine</span>
+                </h1>
+                <p class="font-body-lg text-xl md:text-2xl text-on-surface-variant max-w-2xl mx-auto italic opacity-70">
+                    A systematic approach to neural-grade automation.
+                </p>
+            </div>
+            <div class="mt-16 flex flex-col items-center gap-4 reveal-on-scroll" data-delay="0.6">
+                <span class="font-label-sm text-[10px] uppercase tracking-[0.4em] text-on-surface-variant">Scroll</span>
+                <div class="w-[1px] h-16 bg-white/10 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-full bg-[#CC5500] animate-pulse-slide"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Delivery Flowchart Section -->
+        <section class="py-24 px-6 bg-background relative overflow-hidden" id="flowchart-section">
+            <div class="max-w-4xl mx-auto flex flex-col items-center relative">
+                <!-- Scroll Track -->
+                <div class="absolute inset-y-0 left-0 w-[1px] bg-white/5 pointer-events-none reveal-on-scroll">
+                    <!-- Traveling Arrow Container -->
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-12 flex items-center justify-center"
+                        id="arrow-travel-container">
+                        <svg fill="none" height="48" id="scroll-arrow" viewbox="0 0 24 24" width="48"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 10L12 15L17 10" stroke="#FF5F1F" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2.5"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="flex flex-col items-center w-full mb-24 group reveal-on-scroll">
+                    <div
+                        class="w-16 h-16 rounded-none border border-white/20 flex items-center justify-center bg-black relative z-10 transition-transform duration-500 group-hover:border-[#FF5F1F] group-hover:scale-110">
+                        <span class="material-symbols-outlined text-white/50 group-hover:text-[#FF5F1F]"
+                            style='font-variation-settings: "FILL" 0;'>phone_in_talk</span>
+                    </div>
+                    <div
+                        class="bg-black border border-white/20 p-10 mt-8 text-center w-full md:w-[640px] hover:border-[#CC5500]/50 transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_20px_rgba(204,85,0,0.2)]">
+                        <h3 class="font-headline-md text-2xl mb-4 uppercase tracking-[0.2em] text-white font-bold">
+                            Discovery Call</h3>
+                        <p class="font-body-md text-lg text-white leading-relaxed">Every project starts with a discovery
+                            call. We take the time to understand your business, your current workflows, your goals, and
+                            the challenges you're facing. Together, we identify where AI automation can save time,
+                            reduce costs, or create new opportunities for growth.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex flex-col items-center w-full mb-24 group reveal-on-scroll">
+                    <div
+                        class="w-16 h-16 rounded-none border border-white/20 flex items-center justify-center bg-black relative z-10 transition-transform duration-500 group-hover:border-[#CC5500] group-hover:scale-110">
+                        <span class="material-symbols-outlined text-white/50 group-hover:text-[#CC5500]"
+                            style='font-variation-settings: "FILL" 0;'>terminal</span>
+                    </div>
+                    <div
+                        class="bg-black border border-white/20 p-10 mt-8 text-center w-full md:w-[640px] hover:border-[#CC5500]/50 transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_20px_rgba(204,85,0,0.2)]">
+                        <h3 class="font-headline-md text-2xl mb-4 uppercase tracking-[0.2em] text-white font-bold">
+                            Prototype Development</h3>
+                        <p class="font-body-md text-lg text-white leading-relaxed">Based on our discussion, we build a
+                            working prototype that demonstrates how the automation or AI agent will solve your specific
+                            problem. This allows you to validate the concept before moving forward.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex flex-col items-center w-full mb-24 group reveal-on-scroll">
+                    <div
+                        class="w-16 h-16 rounded-none border border-white/20 flex items-center justify-center bg-black relative z-10 transition-transform duration-500 group-hover:border-[#CC5500] group-hover:scale-110">
+                        <span class="material-symbols-outlined text-white/50 group-hover:text-[#CC5500]"
+                            style='font-variation-settings: "FILL" 1;'>settings_suggest</span>
+                    </div>
+                    <div
+                        class="bg-black border border-white/20 p-10 mt-8 text-center w-full md:w-[640px] hover:border-[#CC5500]/50 transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_20px_rgba(204,85,0,0.2)]">
+                        <h3 class="font-headline-md text-2xl mb-4 uppercase tracking-[0.2em] text-white font-bold">
+                            Testing & Optimization</h3>
+                        <p class="font-body-md text-lg text-white leading-relaxed">Once the prototype is approved, we
+                            refine it into a production-ready system. Every workflow is tested, debugged, and optimized
+                            to ensure it performs reliably in real business environments.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex flex-col items-center w-full mb-24 group reveal-on-scroll">
+                    <div
+                        class="w-16 h-16 rounded-none border border-white/20 flex items-center justify-center bg-black relative z-10 transition-transform duration-500 group-hover:border-[#CC5500] group-hover:scale-110">
+                        <span class="material-symbols-outlined text-white/50 group-hover:text-[#CC5500]"
+                            style='font-variation-settings: "FILL" 0;'>verified</span>
+                    </div>
+                    <div
+                        class="bg-black border border-white/20 p-10 mt-8 text-center w-full md:w-[640px] hover:border-[#CC5500]/50 transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_20px_rgba(204,85,0,0.2)]">
+                        <h3 class="font-headline-md text-2xl mb-4 uppercase tracking-[0.2em] text-white font-bold">
+                            Review & Free Trial</h3>
+                        <p class="font-body-md text-lg text-white leading-relaxed">We present the completed system and
+                            provide a 7-day trial so you can experience it in your own business. During the trial, you
+                            only cover the cost of any third-party services or APIs required to run the system. There
+                            are no development fees during this period. If the automation delivers value, we move to the
+                            final step. If it doesn't meet your expectations, there's no obligation to continue.</p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="flex flex-col items-center w-full mb-24 group reveal-on-scroll">
+                    <div
+                        class="w-16 h-16 rounded-none border border-white/20 flex items-center justify-center bg-black relative z-10 transition-transform duration-500 group-hover:border-[#CC5500] group-hover:scale-110">
+                        <span class="material-symbols-outlined text-white/50 group-hover:text-[#CC5500]"
+                            style='font-variation-settings: "FILL" 1;'>rocket_launch</span>
+                    </div>
+                    <div
+                        class="bg-black border border-white/20 p-10 mt-8 text-center w-full md:w-[640px] hover:border-[#CC5500]/50 transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_20px_rgba(204,85,0,0.2)]">
+                        <h3 class="font-headline-md text-2xl mb-4 uppercase tracking-[0.2em] text-white font-bold">
+                            Deployment & Support</h3>
+                        <p class="font-body-md text-lg text-white leading-relaxed">If you're happy with the results, we
+                            deploy the system into your business and ensure it's running smoothly. From there, we
+                            provide ongoing support and maintenance to keep everything operating reliably.</p>
+                    </div>
+                </div>
+
+                <!-- Important Note -->
+                <div class="mt-8 max-w-2xl text-center reveal-on-scroll">
+                    <div class="bg-[#CC5500]/5 border-l-2 border-[#CC5500] p-8 backdrop-blur-sm">
+                        <p class="font-body-md text-on-surface leading-relaxed italic opacity-90">
+                            "The 7-day trial is designed to let the results speak for themselves. You only pay the
+                            operational costs required to run the automation during the trial (such as AI or third-party
+                            API usage). You are not charged any development fee unless you decide to continue after the
+                            trial."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="mt-24 flex flex-col items-center reveal-on-scroll">
+                    <div class="w-1 h-1 rounded-full bg-[#CC5500] mb-12 shadow-[0_0_10px_#CC5500]"></div>
+                    <button
+                        class="bg-[#CC5500] text-white px-16 py-6 font-label-bold text-xs uppercase tracking-[0.3em] hover:brightness-125 transition-all glow-orange">
+                        Start Your Project
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-simple reveal-on-scroll">
+        <div class="container footer-content"
+            style="display: flex; justify-content: space-between; align-items: flex-end; padding: 60px 0;">
+            <div class="footer-left">
+                <a href="index.html" class="logo" style="font-size: 18px;">AutoChain<span class="logo-dot"></span></a>
+                <p
+                    style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; margin-top: 16px; line-height: 1.6;">
+                    Advanced protocol for hyper-efficient business automation<br>and neural node deployment.
+                </p>
+            </div>
+            <div class="footer-right">
+                <nav class="footer-nav"
+                    style="display: flex; gap: 32px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8;">
+                    <a href="#">Privacy Policy</a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const spans = menuToggle.querySelectorAll('span');
+            spans[0].style.transform = navMenu.classList.contains('active') ? 'rotate(45deg) translate(5px, 5px)' : 'none';
+            spans[1].style.opacity = navMenu.classList.contains('active') ? '0' : '1';
+            spans[2].style.transform = navMenu.classList.contains('active') ? 'rotate(-45deg) translate(5px, -5px)' : 'none';
+        });
+
+        // Dynamic scroll-synced arrow
+        const flowchartSection = document.getElementById('flowchart-section');
+        const arrowContainer = document.getElementById('arrow-travel-container');
+        const steps = flowchartSection.querySelectorAll('.reveal-on-scroll.group');
+
+        const updateArrowPosition = () => {
+            const rect = flowchartSection.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+
+            // Adjust calculation for centered travel
+            const sectionTop = rect.top;
+            const sectionHeight = rect.height;
+
+            // Progress starts when section reaches mid-screen
+            const startPoint = windowHeight * 0.5;
+            let progress = (startPoint - sectionTop) / sectionHeight;
+
+            progress = Math.max(0, Math.min(1, progress));
+
+            const travelDistance = sectionHeight;
+            const yPos = progress * travelDistance;
+
+            arrowContainer.style.transform = `translate(-50%, ${yPos}px)`;
+
+            // Step glow logic
+            const arrowRect = arrowContainer.getBoundingClientRect();
+            const arrowMid = arrowRect.top + (arrowRect.height / 2);
+
+            steps.forEach(step => {
+                const stepIcon = step.querySelector('.w-16.h-16');
+                const stepCard = step.querySelector('.bg-black.border');
+
+                const cardRect = stepCard.getBoundingClientRect();
+                const cardMid = cardRect.top + (cardRect.height / 2);
+
+                // Check if arrow center is near the card center
+                const distance = Math.abs(arrowMid - cardMid);
+                const activationRange = 250; // Pixels
+
+                if (distance < activationRange) {
+                    stepCard.classList.add('step-glow-active');
+                    stepIcon.classList.add('step-icon-active');
+                } else {
+                    stepCard.classList.remove('step-glow-active');
+                    stepIcon.classList.remove('step-icon-active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', updateArrowPosition);
+        window.addEventListener('resize', updateArrowPosition);
+        updateArrowPosition();
+    </script>
+</body>
+
+</html>
